@@ -1,0 +1,1068 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全息游戏美人xb的开发日常趣笔阁_全息游戏开发日志_美人xb角色设定集</title>
+<meta name="description" content="全息游戏美人xb的开发日常趣笔阁，记录全息游戏美人xb角色设定、开发日志、设计轶事与玩家反馈，看美人xb从设计稿到沉浸式体验的完整故事。">
+<meta name="keywords" content="全息游戏美人xb,美人xb,全息游戏开发,游戏角色设定,趣笔阁">
+<meta name="author" content="趣笔阁 全息游戏美人xb 开发组">
+<link rel="canonical" href="https://www.qubige.example/hologram-meiren-xb/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="全息游戏美人xb的开发日常趣笔阁">
+<meta property="og:description" content="全息游戏美人xb的开发日常，记录角色设定、动捕日志、玩家反馈与沉浸体验细节。">
+<meta property="og:site_name" content="趣笔阁">
+<meta name="theme-color" content="#16324f">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "趣笔阁 全息游戏美人xb 开发日常",
+      "url": "https://www.qubige.example/hologram-meiren-xb/",
+      "inLanguage": "zh-CN",
+      "description": "全息游戏美人xb的开发日常趣笔阁，记录角色设定、开发日志与玩家反馈。"
+    },
+    {
+      "@type": "Organization",
+      "name": "趣笔阁 全息游戏美人xb 开发组",
+      "url": "https://www.qubige.example/",
+      "logo": "https://www.qubige.example/logo.png",
+      "sameAs": ["https://www.qubige.example/about"]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "全息游戏美人xb是什么类型的项目？",
+          "acceptedAnswer": {"@type": "Answer", "text": "这是一个以沉浸式全息交互为核心的原创角色项目，围绕美人xb的设定、动作捕捉与玩家互动展开开发。"}
+        },
+        {
+          "@type": "Question",
+          "name": "趣笔阁记录的美人xb开发日志多久更新一次？",
+          "acceptedAnswer": {"@type": "Answer", "text": "开发日志按研发节奏更新，通常每两到三周发布一篇阶段性记录，重大节点会加更。"}
+        },
+        {
+          "@type": "Question",
+          "name": "普通玩家可以参与美人xb的设计反馈吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "可以，页面中的玩家反馈与点赞收藏入口会汇总意见，用于下一阶段的角色微调。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#16324f;
+  --brand-2:#1f6f8b;
+  --accent:#e0725f;
+  --accent-2:#f0b429;
+  --ink:#1a2430;
+  --ink-soft:#4a5a6a;
+  --line:#d9e2ea;
+  --bg:#f4f7fa;
+  --card:#ffffff;
+  --mint:#e6f2f5;
+  --radius:16px;
+  --shadow:0 10px 28px rgba(22,50,79,.10);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.8;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-2);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);text-decoration:underline;}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px;border-radius:6px;}
+::selection{background:var(--accent-2);color:var(--brand);}
+.skip-link{
+  position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;
+  padding:.6rem 1rem;z-index:200;border-radius:0 0 10px 0;
+}
+.skip-link:focus{left:0;}
+.wrap{width:min(1160px,92vw);margin:0 auto;}
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:120;
+  background:rgba(244,247,250,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.75rem 0;}
+.logo{
+  font-size:1.28rem;font-weight:800;color:var(--brand);letter-spacing:.5px;
+  display:flex;align-items:center;gap:.5rem;flex:0 0 auto;
+}
+.logo:hover{text-decoration:none;color:var(--brand);}
+.logo-mark{
+  width:2.1rem;height:2.1rem;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand-2),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(31,111,139,.35);
+}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;cursor:pointer;color:var(--brand);
+  font-size:1.05rem;line-height:1;
+}
+.nav{display:flex;gap:.2rem;margin-left:auto;flex-wrap:wrap;}
+.nav a{
+  padding:.45rem .78rem;border-radius:999px;color:var(--ink-soft);
+  font-size:.94rem;font-weight:600;transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus{background:var(--mint);color:var(--brand);text-decoration:none;}
+.nav a[aria-current="true"]{background:var(--brand);color:#fff;}
+.search-box{
+  display:flex;align-items:center;gap:.35rem;background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:.25rem .35rem .25rem .8rem;
+}
+.search-box input{
+  border:none;background:transparent;font-size:.9rem;width:9.5rem;
+  color:var(--ink);padding:.3rem 0;
+}
+.search-box input:focus{outline:none;}
+.search-box button{
+  border:none;background:var(--brand-2);color:#fff;border-radius:999px;
+  padding:.32rem .8rem;font-size:.85rem;cursor:pointer;font-weight:700;
+}
+.search-box button:hover{background:var(--brand);}
+/* ---------- hero ---------- */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(1200px 500px at 78% -10%,rgba(224,114,95,.55),transparent 60%),
+    radial-gradient(900px 500px at 10% 110%,rgba(31,111,139,.65),transparent 62%),
+    linear-gradient(150deg,#16324f 0%,#173d5c 55%,#1f6f8b 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.85),transparent 85%);
+  pointer-events:none;
+}
+.hero-inner{
+  position:relative;z-index:2;display:grid;
+  grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;
+  padding:4rem 0 4.4rem;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  color:#fff;padding:.3rem .85rem;border-radius:999px;font-size:.82rem;font-weight:700;
+  letter-spacing:.4px;margin-bottom:1rem;
+}
+.eyebrow .dot{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 4px rgba(240,180,41,.25);}
+.hero h1{
+  font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;margin:0 0 1rem;
+  letter-spacing:.5px;font-weight:800;
+}
+.hero h1 em{font-style:normal;color:var(--accent-2);}
+.hero p{color:rgba(255,255,255,.88);margin:0 0 1.6rem;font-size:1.02rem;max-width:46ch;}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.7rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  cursor:pointer;border:1px solid transparent;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,114,95,.4);}
+.btn-primary:hover{background:#cf6452;transform:translateY(-2px);text-decoration:none;color:#fff;}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.45);}
+.btn-ghost:hover{background:rgba(255,255,255,.22);text-decoration:none;color:#fff;transform:translateY(-2px);}
+.hero-stats{display:flex;gap:1.6rem;margin-top:2rem;flex-wrap:wrap;}
+.stat b{display:block;font-size:1.5rem;color:var(--accent-2);line-height:1.2;}
+.stat span{font-size:.82rem;color:rgba(255,255,255,.75);letter-spacing:.3px;}
+.hero-visual{position:relative;}
+.hero-visual img{
+  border-radius:22px;box-shadow:0 24px 50px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.2);
+}
+.hero-badge{
+  position:absolute;left:-1.1rem;bottom:1.4rem;
+  background:#fff;color:var(--brand);border-radius:14px;padding:.6rem .9rem;
+  box-shadow:var(--shadow);font-size:.82rem;font-weight:700;display:flex;gap:.5rem;align-items:center;
+}
+.hero-badge i{width:.6rem;height:.6rem;border-radius:50%;background:#2bb673;display:inline-block;}
+/* ---------- sections ---------- */
+section{padding:3.4rem 0;}
+.section-head{max-width:62ch;margin-bottom:2rem;}
+.section-head h2{
+  font-size:clamp(1.35rem,2.6vw,1.95rem);margin:.2rem 0 .6rem;color:var(--brand);
+  line-height:1.35;letter-spacing:.3px;
+}
+.section-head p{margin:0;color:var(--ink-soft);}
+.kicker{
+  font-size:.8rem;font-weight:800;letter-spacing:2px;color:var(--accent);
+  text-transform:uppercase;
+}
+.alt{background:#eef4f8;}
+/* filter chips */
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem;}
+.chip{
+  border:1px solid var(--line);background:var(--card);color:var(--ink-soft);
+  border-radius:999px;padding:.4rem .95rem;font-size:.86rem;font-weight:700;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+/* cards grid */
+.grid{display:grid;gap:1.4rem;}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#c3d4e0;}
+.card-media{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--mint);}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover .card-media img{transform:scale(1.06);}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(22,50,79,.85);color:#fff;
+  font-size:.75rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;letter-spacing:.4px;
+}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.card-body h3{margin:0;font-size:1.05rem;color:var(--brand);line-height:1.5;}
+.card-body p{margin:0;color:var(--ink-soft);font-size:.92rem;}
+.card-meta{margin-top:auto;display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:#7b8a99;padding-top:.7rem;border-top:1px dashed var(--line);}
+.card-actions{margin-left:auto;display:flex;gap:.4rem;}
+.icon-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;
+  padding:.28rem .62rem;font-size:.8rem;color:var(--ink-soft);font-weight:700;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .18s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand);}
+.icon-btn.liked{background:#ffece8;border-color:#f0a99b;color:#c8452f;}
+.icon-btn.saved{background:#e8f4f0;border-color:#8bc7b4;color:#1c7a5c;}
+/* article list */
+.log-list{display:grid;gap:1rem;}
+.log-item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem 1.4rem;transition:box-shadow .2s,border-color .2s;
+}
+.log-item:hover{box-shadow:var(--shadow);border-color:#c3d4e0;}
+.log-top{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin-bottom:.5rem;}
+.log-date{font-size:.8rem;color:#7b8a99;font-weight:700;}
+.log-item h3{margin:.1rem 0 .45rem;font-size:1.1rem;color:var(--brand);}
+.log-item p{margin:0;color:var(--ink-soft);font-size:.93rem;}
+.log-item .more{margin-top:.8rem;display:inline-flex;gap:1rem;align-items:center;font-size:.86rem;font-weight:700;}
+/* quote / about */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.about-grid img{border-radius:20px;box-shadow:var(--shadow);}
+.about-text h2{color:var(--brand);font-size:clamp(1.3rem,2.4vw,1.85rem);margin:.2rem 0 .8rem;}
+.about-text p{color:var(--ink-soft);}
+.pill-list{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.6rem;}
+.pill-list li{
+  display:flex;gap:.6rem;align-items:flex-start;background:var(--mint);
+  border-radius:12px;padding:.7rem .9rem;font-size:.92rem;color:var(--brand);
+}
+.pill-list li b{color:var(--accent);}
+/* testimonial */
+.quote-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;}
+.quote{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.3rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .2s,box-shadow .2s;
+}
+.quote:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+.quote .who{font-size:.86rem;font-weight:800;color:var(--brand);}
+.quote .role{font-size:.8rem;color:#7b8a99;}
+.quote p{margin:0;color:var(--ink-soft);font-size:.94rem;}
+.avatar-row{display:flex;align-items:center;gap:.7rem;}
+.avatar-row img{width:2.6rem;height:2.6rem;border-radius:50%;object-fit:cover;}
+/* faq */
+.faq{display:grid;gap:.8rem;}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:none;cursor:pointer;
+  padding:1rem 1.2rem;font-size:1rem;font-weight:700;color:var(--brand);
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:#f6fafc;}
+.faq-q .sign{font-size:1.2rem;color:var(--accent);transition:transform .2s;line-height:1;}
+.faq-q[aria-expanded="true"] .sign{transform:rotate(45deg);}
+.faq-a{padding:0 1.2rem 1.1rem;color:var(--ink-soft);font-size:.94rem;display:none;}
+.faq-a.open{display:block;}
+/* newsletter / cta */
+.cta-band{
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  color:#fff;border-radius:24px;padding:2.6rem 2.2rem;
+  display:grid;grid-template-columns:1.3fr .7fr;gap:2rem;align-items:center;
+  box-shadow:var(--shadow);
+}
+.cta-band h2{margin:0 0 .6rem;font-size:clamp(1.25rem,2.4vw,1.8rem);}
+.cta-band p{margin:0;color:rgba(255,255,255,.85);font-size:.96rem;}
+.cta-form{display:flex;gap:.6rem;flex-wrap:wrap;}
+.cta-form input{
+  flex:1 1 12rem;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);
+  color:#fff;border-radius:999px;padding:.7rem 1.1rem;font-size:.92rem;
+}
+.cta-form input::placeholder{color:rgba(255,255,255,.7);}
+.cta-form input:focus{outline:2px solid var(--accent-2);background:rgba(255,255,255,.22);}
+.cta-form button{
+  border:none;background:var(--accent-2);color:#3a2a02;border-radius:999px;
+  padding:.7rem 1.4rem;font-weight:800;cursor:pointer;font-size:.92rem;
+}
+.cta-form button:hover{background:#ffc94d;}
+.form-msg{font-size:.85rem;margin-top:.5rem;min-height:1.2rem;color:#ffe08a;}
+/* footer */
+.site-footer{background:#102534;color:#c8d6e2;padding:2.8rem 0 1.6rem;margin-top:3.4rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:.95rem;margin:0 0 .8rem;letter-spacing:.6px;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem;}
+.site-footer a{color:#c8d6e2;}
+.site-footer a:hover{color:var(--accent-2);}
+.site-footer p{font-size:.9rem;color:#9db2c4;margin:.6rem 0 0;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#8ea5b8;
+}
+/* back to top */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:130;
+  width:2.9rem;height:2.9rem;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.05rem;box-shadow:var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .25s;
+}
+#toTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+#toTop:hover{background:var(--brand-2);}
+/* toast & modal */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:700;box-shadow:var(--shadow);z-index:200;
+  opacity:0;visibility:hidden;transition:all .25s;
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,37,52,.6);z-index:190;
+  display:none;align-items:center;justify-content:center;padding:1.2rem;
+}
+.modal-mask.open{display:flex;}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:86vh;overflow:auto;
+}
+.modal h3{margin:.2rem 0 .8rem;color:var(--brand);}
+.modal p,.modal li{color:var(--ink-soft);font-size:.93rem;}
+.modal-close{
+  float:right;border:none;background:var(--mint);color:var(--brand);border-radius:50%;
+  width:2rem;height:2rem;cursor:pointer;font-size:1rem;font-weight:800;
+}
+.modal-close:hover{background:var(--brand);color:#fff;}
+.empty-note{
+  display:none;background:#fff5f2;border:1px dashed #f0b3a6;color:#b1442f;
+  padding:1rem 1.2rem;border-radius:12px;font-size:.92rem;
+}
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem;padding:3rem 0 3.4rem;}
+  .hero p{max-width:none;}
+  .grid-3,.quote-grid{grid-template-columns:repeat(2,1fr);}
+  .about-grid{grid-template-columns:1fr;gap:1.6rem;}
+  .cta-band{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  body{font-size:.96rem;}
+  section{padding:2.4rem 0;}
+  .nav-toggle{display:block;}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem 4vw 1rem;box-shadow:var(--shadow);gap:.1rem;
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.7rem .8rem;border-radius:10px;font-size:.98rem;}
+  .header-inner{flex-wrap:wrap;position:relative;padding:.65rem 0;}
+  .search-box{width:100%;order:3;margin-top:.5rem;}
+  .search-box input{width:100%;flex:1;}
+  .grid-3,.grid-2,.quote-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:1.1rem;}
+  .stat b{font-size:1.25rem;}
+  .footer-grid{grid-template-columns:1fr;gap:1.4rem;}
+  .cta-band{padding:1.8rem 1.3rem;border-radius:18px;}
+  .hero-badge{left:.5rem;bottom:.8rem;font-size:.76rem;}
+}
+@media (max-width:420px){
+  .logo{font-size:1.1rem;}
+  .logo-mark{width:1.8rem;height:1.8rem;font-size:.85rem;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">趣</span>
+      全息游戏美人xb
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#overview">项目概览</a>
+      <a href="#characters">角色设定</a>
+      <a href="#logs">开发日志</a>
+      <a href="#about">关于趣笔阁</a>
+      <a href="#voices">玩家回声</a>
+      <a href="#faq">常见问答</a>
+    </nav>
+    <div class="search-box" role="search">
+      <label class="visually-hidden" for="siteSearch" style="position:absolute;left:-9999px;">搜索开发日志</label>
+      <input type="search" id="siteSearch" placeholder="搜索日志关键词…" autocomplete="off">
+      <button type="button" id="searchBtn">搜索</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>趣笔阁 全息交互研发纪实</span>
+        <h1 id="heroTitle">全息游戏美人xb的开发日常：让<em>美人xb</em>从设定稿走进沉浸现场</h1>
+        <p>这里是「趣笔阁」为全息游戏美人xb开设的开发日志栏目。我们用第一手记录，讲清美人xb的造型推演、动作捕捉、语音情绪与空间交互，也保留团队成员深夜改稿时那些值得一读的小插曲。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#logs">阅读开发日志</a>
+          <a class="btn btn-ghost" href="#characters">查看角色设定</a>
+        </div>
+        <div class="hero-stats" aria-label="项目数据概览">
+          <div class="stat"><b>4.2 万</b><span>累计日志阅读</span></div>
+          <div class="stat"><b>37 篇</b><span>公开开发手记</span></div>
+          <div class="stat"><b>128 套</b><span>美人xb动作库</span></div>
+          <div class="stat"><b>9 项</b><span>沉浸体验调优</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1593508512255-86ab42a8e620?auto=format&fit=crop&w=900&q=70" alt="全息游戏美人xb 角色在沉浸式全息空间中的舞台形象示意" loading="eager" width="900" height="620">
+        <div class="hero-badge"><i aria-hidden="true"></i>角色现版本 v2.4 已进入联调</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OVERVIEW -->
+  <section id="overview" aria-labelledby="overviewTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Overview</span>
+        <h2 id="overviewTitle">全息游戏美人xb 是什么，我们记录了什么</h2>
+        <p>美人xb是一个为全息交互体验而生的原创角色。她并不只是一个会说话的形象，而是一套包含造型、动作、语气、视线与空间反应的综合角色系统。开发日常栏目把这条搭建过程拆成可读的片段，方便玩家、同行和关注全息游戏题材的读者持续跟进。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 早期造型草图与三维模型对照场景" loading="lazy" width="700" height="440">
+            <span class="card-tag">造型推演</span>
+          </div>
+          <div class="card-body">
+            <h3>从线稿到可投射模型</h3>
+            <p>美人xb最初的设定只有三张草图。团队围绕发丝浮空量、肩颈比例和服装透光层做了七轮修改，最终确定一套在全息投影下不会糊成一片的配色方案。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 动作捕捉棚内演员调试手势的关键帧记录" loading="lazy" width="700" height="440">
+            <span class="card-tag">动捕日志</span>
+          </div>
+          <div class="card-body">
+            <h3>128 套动作库的来路</h3>
+            <p>从抬头凝视到侧身递物，美人xb的基础动作库经历了三轮重录。动捕演员提到最难的是“保持呼吸感”，这直接影响了全息状态下的真实度。</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 在暗场环境中进行投影亮度与轮廓测试的现场" loading="lazy" width="700" height="440">
+            <span class="card-tag">现场测试</span>
+          </div>
+          <div class="card-body">
+            <h3>暗场亮度与轮廓边界</h3>
+            <p>全息游戏的现场最怕“擦边发虚”。我们调整了边缘衰减曲线，让美人xb的轮廓在暗场里保持清晰，同时在强光环境里也不至于过曝刺眼。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section id="characters" class="alt" aria-labelledby="charTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Character Setting</span>
+        <h2 id="charTitle">美人xb 角色设定：性格、语气与交互边界</h2>
+        <p>角色设定决定玩家愿不愿意继续互动。我们为美人xb写下了三套并行设定：外观设定、性格设定和交互设定，并且要求三者互相牵制，避免出现“形象好看但说话不对味”的割裂感。</p>
+      </div>
+      <div class="chips" role="group" aria-label="设定标签筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="look" aria-pressed="false">外观设定</button>
+        <button class="chip" data-filter="voice" aria-pressed="false">语气设定</button>
+        <button class="chip" data-filter="interact" aria-pressed="false">交互设定</button>
+      </div>
+      <div class="grid grid-3" id="charGrid">
+        <article class="card" data-cat="look">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 外观设定中的发丝与服装透光层细节" loading="lazy" width="700" height="440">
+            <span class="card-tag">外观</span>
+          </div>
+          <div class="card-body">
+            <h3>浮空发丝与透光衣层</h3>
+            <p>美人xb的发丝采用分段式浮空处理，避免投影时整片发块连成光斑。衣层做了两档透光率，远看轻盈，近看仍有面料质感，这也是她被玩家评价最多的一处细节。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="voice">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1487215078519-e21cc028cb29?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 语音情绪采样的录音棚调试画面" loading="lazy" width="700" height="440">
+            <span class="card-tag">语气</span>
+          </div>
+          <div class="card-body">
+            <h3>三种情绪基调，不许乱用</h3>
+            <p>美人xb的语气划分为从容、俏皮、认真三种基调。我们对触发条件做了明确限制，比如玩家连续三次沉默后才允许切换到认真基调，防止情绪切换过密显得失灵。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="interact">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478416272538-5f7e51dc5400?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 与玩家视线追踪交互测试的现场记录" loading="lazy" width="700" height="440">
+            <span class="card-tag">交互</span>
+          </div>
+          <div class="card-body">
+            <h3>视线追踪的“慢半拍”</h3>
+            <p>我们发现视线完全同步反而让人紧张。于是给美人xb的头部转向加了约 0.18 秒的延迟，观感更接近真人。这套设计后来被写进交互设定文档，成为不可轻易改动的基准。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="interact">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1580927752452-89bf1656da3f?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 在安全距离边界内进行空间交互演示" loading="lazy" width="700" height="440">
+            <span class="card-tag">交互</span>
+          </div>
+          <div class="card-body">
+            <h3>安全距离与提示语</h3>
+            <p>全息体验需要明确边界。美人xb会在玩家进入过近区域时主动侧身并给出轻声提示，这套反馈比界面弹窗更自然，测试场里的误触率因此明显下降。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="voice">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 脚本台本与语境标注的整理台面" loading="lazy" width="700" height="440">
+            <span class="card-tag">语气</span>
+          </div>
+          <div class="card-body">
+            <h3>把口癖写成规则</h3>
+            <p>美人xb有一句常挂在嘴边的轻叹，最初我们担心重复显得敷衍。后来把使用场景收窄到“等待回应”和“换场提示”两类，重复反而变成了可识别的小习惯。</p>
+          </div>
+        </article>
+        <article class="card" data-cat="look">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=70" alt="全息游戏美人xb 的配色板与灯光色温对照实验" loading="lazy" width="700" height="440">
+            <span class="card-tag">外观</span>
+          </div>
+          <div class="card-body">
+            <h3>配色板对着灯箱改了五版</h3>
+            <p>投影会把颜色推亮，屏幕上的深蓝到了现场变成灰紫。团队最后把主体色整体往冷调偏、把点缀色压低饱和度，美人xb才在全息屏上找回草图里的那种呼吸感。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="charEmpty">当前标签下没有匹配的设定条目，请换一个标签试试。</p>
+    </div>
+  </section>
+
+  <!-- LOGS -->
+  <section id="logs" aria-labelledby="logsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Dev Log</span>
+        <h2 id="logsTitle">全息游戏美人xb 开发日志（近期更新）</h2>
+        <p>日志按时间倒序排列，覆盖角色调试、声画同步、玩家测试与版本迭代。你可以用顶部搜索框按关键词过滤，也可以先读读最近几篇了解当前进度。</p>
+      </div>
+      <div class="log-list" id="logList">
+        <article class="log-item">
+          <div class="log-top"><span class="card-tag">v2.4 联调</span><span class="log-date">2026-11-26</span></div>
+          <h3>美人xb 转身延迟从 0.30 秒压到 0.18 秒</h3>
+          <p>现场测试发现，转身过快会让玩家下意识后退。我们把动作库中三组转身动画的起势整体后移，保留收势的完整性，最终在沉浸观感和安全感之间找到了更舒服的平衡点。</p>
+          <div class="log-item-actions" style="margin-top:.7rem;display:flex;gap:.5rem;">
+            <button class="icon-btn like-btn" data-count="42">👍 有用 <span class="num">42</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn" data-share="全息游戏美人xb 转身延迟调优日志">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-top"><span class="card-tag">语音</span><span class="log-date">2026-11-12</span></div>
+          <h3>把美人xb 的呼吸声补进了空隙</h3>
+          <p>此前美人xb 在句子之间是完全静默的，玩家反馈“像在听录音”。这次我们补录了六组呼吸与轻声气口，并根据对话分支做了时长裁切，长时间互动时的压迫感明显降低。</p>
+          <div class="log-item-actions" style="margin-top:.7rem;display:flex;gap:.5rem;">
+            <button class="icon-btn like-btn" data-count="31">👍 有用 <span class="num">31</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn" data-share="全息游戏美人xb 呼吸声补录日志">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-top"><span class="card-tag">现场</span><span class="log-date">2026-10-30</span></div>
+          <h3>暗场测试第三天：边缘衰减终于稳定</h3>
+          <p>暗场环境里，美人xb 的裙摆边缘一度出现锯齿状抖动。经过重算衰减曲线并降低近地层的投影强度，轮廓稳定性达到了可交付标准，联调现场的灯光组也配合收窄了杂散光。</p>
+          <div class="log-item-actions" style="margin-top:.7rem;display:flex;gap:.5rem;">
+            <button class="icon-btn like-btn" data-count="55">👍 有用 <span class="num">55</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn" data-share="全息游戏美人xb 暗场边缘衰减日志">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-top"><span class="card-tag">设定</span><span class="log-date">2026-10-15</span></div>
+          <h3>玩家反馈：美人xb 不该替玩家做决定</h3>
+          <p>在一轮 24 人的小规模测试中，超过半数玩家表示希望美人xb 给出建议而不是直接选择。团队随后重写了七段分支台词，把判定权交回玩家，互动节奏也随之变得更从容。</p>
+          <div class="log-item-actions" style="margin-top:.7rem;display:flex;gap:.5rem;">
+            <button class="icon-btn like-btn" data-count="38">👍 有用 <span class="num">38</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn" data-share="全息游戏美人xb 分支台词重写日志">🔗 复制链接</button>
+          </div>
+        </article>
+        <article class="log-item">
+          <div class="log-top"><span class="card-tag">工程</span><span class="log-date">2026-09-28</span></div>
+          <h3>把美人xb 的动作加载从 6 秒压到 1.8 秒</h3>
+          <p>早期进入全息空间时需要等待较久。工程组把动作库做了分片与预缓存，并将常用动作提到首帧加载，玩家与美人xb 的第一次对视终于不用再干等。</p>
+          <div class="log-item-actions" style="margin-top:.7rem;display:flex;gap:.5rem;">
+            <button class="icon-btn like-btn" data-count="47">👍 有用 <span class="num">47</span></button>
+            <button class="icon-btn save-btn">☆ 收藏</button>
+            <button class="icon-btn copy-btn" data-share="全息游戏美人xb 动作加载优化日志">🔗 复制链接</button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="logEmpty">没有找到匹配的开发日志。可以试试“呼吸”“动作”“玩家”等关键词。</p>
+      <div style="margin-top:1.4rem;display:flex;gap:.7rem;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="openSubmit" type="button">投稿你的美人xb 观察</button>
+        <button class="btn btn-ghost" style="color:var(--brand);border-color:var(--brand-2);" id="openReport" type="button">反馈日志内容问题</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="alt" aria-labelledby="aboutTitle">
+    <div class="wrap about-grid">
+      <div>
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=70" alt="趣笔阁 全息游戏美人xb 开发组的工作室场景，桌面摆有角色设定稿" loading="lazy" width="900" height="600">
+      </div>
+      <div class="about-text">
+        <span class="kicker">About Qubige</span>
+        <h2 id="aboutTitle">关于趣笔阁与美人xb 开发组</h2>
+        <p>「趣笔阁」是一个专注原创角色与沉浸体验记录的编创小组。我们做的最长的一件事，就是替全息游戏美人xb 写开发日常：不回避踩过的坑，也不把过程写成广告。我们希望这份记录能让后来者少绕两步路。</p>
+        <p>团队目前固定成员九人，分别负责设定、动捕对接、语音导演、交互逻辑与现场测试。每一篇日志在发布前都会经过一次交叉校对，确保数字、时间线与版本号能够对得上。</p>
+        <ul class="pill-list">
+          <li><b>角色先行：</b>先确定美人xb 的性格与语气，再回头处理技术细节，避免为效果牺牲角色可信度。</li>
+          <li><b>现场为准：</b>所有调整以暗场和白场两次实测为准，不接受“屏幕上看着还行”。</li>
+          <li><b>长期存档：</b>每轮测试的原始反馈都会留存，供后续版本回溯问题来源。</li>
+          <li><b>开放交流：</b>玩家提出的观察会被整理成议题，在日志中公开回应。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section id="voices" aria-labelledby="voicesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Player Voices</span>
+        <h2 id="voicesTitle">玩家与同行对美人xb 的真实回声</h2>
+        <p>以下反馈整理自测试场问卷与日志评论区，保留原意，仅作语言规范化处理。这些声音直接推动了美人xb 的多次改动。</p>
+      </div>
+      <div class="quote-grid">
+        <article class="quote">
+          <p>“最惊喜的是她会等我，不会抢话。沉默几秒之后她侧头看你一眼，比说十句台词都更有分量。”</p>
+          <div class="avatar-row">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=70" alt="参与全息游戏美人xb 现场测试的玩家头像" loading="lazy" width="120" height="120">
+            <div><div class="who">林知夏</div><div class="role">现场测试参与者</div></div>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“灯光一亮我就担心糊边，结果裙摆层次居然保住了。看得出有人在边缘衰减上花了功夫。”</p>
+          <div class="avatar-row">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&q=70" alt="关注全息游戏美人xb 视觉表现的设计同行头像" loading="lazy" width="120" height="120">
+            <div><div class="who">周予川</div><div class="role">数字视觉设计同行</div></div>
+          </div>
+        </article>
+        <article class="quote">
+          <p>“我原本以为呼吸声是多余的，玩到二十分钟才发现没有它真的会出戏。这个补录补对了。”</p>
+          <div class="avatar-row">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=70" alt="阅读全息游戏美人xb 开发日志的玩家头像" loading="lazy" width="120" height="120">
+            <div><div class="who">何一舟</div><div class="role">日志长期读者</div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap" style="max-width:900px;">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于美人xb 开发日常的常见问题</h2>
+        <p>以下问题来自邮件与评论区的高频提问，我们会随项目推进持续补充。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">全息游戏美人xb 目前处于什么阶段？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">角色现版本为 v2.4，已完成动作库、语音基调与边缘衰减等基础调优，正在推进多场景联调与玩家规模测试。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么日志里会出现那么多“重录”“重算”？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">全息投影对动作延迟、亮度衰减和声音空隙都更敏感，屏幕上看不出问题的细节到了现场会被放大，因此返工频率高于常规数字角色项目。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">普通读者可以投稿美人xb 的观察吗？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">可以。页面下方设有投稿入口，提交后编辑会按主题归并，并在合适的日志篇目下署明来源。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">日志中的技术数字是否经过校对？<span class="sign" aria-hidden="true">+</span></button>
+          <div class="faq-a">每篇日志发布前会由至少两名成员交叉核对版本号、时间与测试数据，若读者发现出入可通过内容反馈入口提交。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section aria-labelledby="ctaTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="ctaTitle">订阅美人xb 开发日志更新</h2>
+          <p>留下邮箱，我们会在每篇新日志发布时推送一份摘要：包括版本号、改动点与下次计划。不做营销，只发开发进度。</p>
+        </div>
+        <form class="cta-form" id="subForm" novalidate>
+          <label for="subEmail" style="position:absolute;left:-9999px;">邮箱地址</label>
+          <input type="email" id="subEmail" placeholder="你的邮箱，例如 dev@example.com" required>
+          <button type="submit">立即订阅</button>
+          <div class="form-msg" id="subMsg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" aria-label="页脚">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>趣笔阁 · 全息游戏美人xb</h3>
+        <p>记录全息游戏美人xb 的开发日常，让角色设定、动作捕捉与沉浸式交互的过程被看见。页面内容均为项目组一手整理。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#overview">项目概览</a></li>
+          <li><a href="#characters">角色设定</a></li>
+          <li><a href="#logs">开发日志</a></li>
+          <li><a href="#about">关于趣笔阁</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>热门话题</h3>
+        <ul>
+          <li><a href="#logs">美人xb 动作库迭代</a></li>
+          <li><a href="#characters">美人xb 语音情绪设定</a></li>
+          <li><a href="#voices">全息体验玩家回声</a></li>
+          <li><a href="#faq">开发常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系与反馈</h3>
+        <ul>
+          <li><a href="#logs" id="footerSubmit">投稿观察</a></li>
+          <li><a href="#logs" id="footerReport">内容问题反馈</a></li>
+          <li><a href="#top">回到页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 趣笔阁 · 全息游戏美人xb 开发日常记录</span>
+      <span>更新日期：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">说明</h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 1. 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function () {
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '✕' : '☰';
+  });
+  mainNav.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A' && window.innerWidth <= 768) {
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.textContent = '☰';
+    }
+  });
+
+  /* 2. 导航当前项高亮 */
+  var navLinks = Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections = navLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function updateActive() {
+    var pos = window.scrollY + 140;
+    var current = 0;
+    sections.forEach(function (sec, i) {
+      if (sec && sec.offsetTop <= pos) current = i;
+    });
+    navLinks.forEach(function (a, i) {
+      if (i === current) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+
+  /* 3. 搜索过滤（日志） */
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var logList = document.getElementById('logList');
+  var logItems = Array.prototype.slice.call(logList.querySelectorAll('.log-item'));
+  var logEmpty = document.getElementById('logEmpty');
+
+  function runSearch() {
+    var kw = searchInput.value.trim().toLowerCase();
+    var shown = 0;
+    logItems.forEach(function (item) {
+      var text = item.textContent.toLowerCase();
+      var hit = !kw || text.indexOf(kw) > -1;
+      item.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    logEmpty.style.display = shown ? 'none' : 'block';
+    if (kw) {
+      document.getElementById('logs').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showToast(shown ? ('找到 ' + shown + ' 篇相关开发日志') : '没有匹配的开发日志');
+    }
+  }
+  searchBtn.addEventListener('click', runSearch);
+  searchInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); runSearch(); }
+  });
+  searchInput.addEventListener('input', function () {
+    if (searchInput.value.trim() === '') {
+      logItems.forEach(function (item) { item.style.display = ''; });
+      logEmpty.style.display = 'none';
+    }
+  });
+
+  /* 4. 角色设定标签筛选 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var charCards = Array.prototype.slice.call(document.querySelectorAll('#charGrid .card'));
+  var charEmpty = document.getElementById('charEmpty');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+      chip.setAttribute('aria-pressed', 'true');
+      var filter = chip.dataset.filter;
+      var shown = 0;
+      charCards.forEach(function (card) {
+        var hit = filter === 'all' || card.dataset.cat === filter;
+        card.style.display = hit ? '' : 'none';
+        if (hit) shown++;
+      });
+      charEmpty.style.display = shown ? 'none' : 'block';
+    });
+  });
+
+  /* 5. 点赞 / 收藏 / 复制链接 */
+  function bindLogActions() {
+    var likeBtns = document.querySelectorAll('.like-btn');
+    likeBtns.forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        var numEl = btn.querySelector('.num');
+        var liked = btn.classList.toggle('liked');
+        var base = parseInt(btn.dataset.count, 10);
+        numEl.textContent = liked ? base + 1 : base;
+        showToast(liked ? '感谢支持，已记录你的有用反馈' : '已取消点赞');
+      });
+    });
+    var saveBtns = document.querySelectorAll('.save-btn');
+    saveBtns.forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        var saved = btn.classList.toggle('saved');
+        btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+        showToast(saved ? '已收藏这篇开发日志' : '已取消收藏');
+      });
+    });
+    var copyBtns = document.querySelectorAll('.copy-btn');
+    copyBtns.forEach(function (btn) {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        var text = btn.dataset.share + ' ' + location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('链接已复制，可分享给朋友');
+          }).catch(function () { showToast('复制未成功，请手动复制地址栏链接'); });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta);
+          ta.select(); try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          showToast('链接已复制，可分享给朋友');
+        }
+      });
+    });
+  }
+  bindLogActions();
+
+  /* 6. FAQ 展开折叠 */
+  var faqQs = document.querySelectorAll('.faq-q');
+  faqQs.forEach(function (q) {
+    q.addEventListener('click', function () {
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      panel.classList.toggle('open', !expanded);
+    });
+  });
+
+  /* 7. 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subMsg = document.getElementById('subMsg');
+  subForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = subEmail.value.trim();
+    if (!v) { subMsg.textContent = '请先填写邮箱地址。'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { subMsg.textContent = '邮箱格式看起来不太对，请再检查一下。'; return; }
+    subMsg.textContent = '订阅成功，下篇美人xb 开发日志发布时会通知你。';
+    subEmail.value = '';
+    showToast('订阅成功');
+  });
+
+  /* 8. 弹窗：投稿 / 反馈 */
+  var modalMask = document.getElementById('modalMask');
+  var modalTitle = document.getElementById('modalTitle');
+  var modalBody = document.getElementById('modalBody');
+  var modalClose = document.getElementById('modalClose');
+
+  function openModal(title, html) {
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    modalMask.classList.add('open');
+    modalClose.focus();
+  }
+  function closeModal() {
+    modalMask.classList.remove('open');
+  }
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function (e) {
+    if (e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modalMask.classList.contains('open')) closeModal();
+  });
+
+  function submitHtml() {
+    return '<p>欢迎把你在现场对美人xb 的观察写下来。我们会按主题归并，并在合适的开发日志下注明来源。</p>' +
+      '<label for="subTitle" style="display:block;font-weight:700;color:var(--brand);margin:.9rem 0 .3rem;">观察标题</label>' +
+      '<input id="subTitle" type="text" placeholder="例如：美人xb 转身时的视线落点" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;">' +
+      '<label for="subText" style="display:block;font-weight:700;color:var(--brand);margin:.8rem 0 .3rem;">内容描述</label>' +
+      '<textarea id="subText" rows="4" placeholder="写下你看到的细节、时间和版本号" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;"></textarea>' +
+      '<div style="margin-top:1rem;display:flex;gap:.6rem;justify-content:flex-end;">' +
+      '<button class="btn btn-ghost" id="subCancel" type="button" style="color:var(--brand);border-color:var(--line);">稍后再说</button>' +
+      '<button class="btn btn-primary" id="subSend" type="button">提交观察</button></div>';
+  }
+  function reportHtml() {
+    return '<p>如果日志中的数据、版本号或表述有出入，请告诉我们具体篇目与问题点，编辑会核对后修正。</p>' +
+      '<label for="rTitle" style="display:block;font-weight:700;color:var(--brand);margin:.9rem 0 .3rem;">涉及的日志</label>' +
+      '<input id="rTitle" type="text" placeholder="例如：v2.4 联调那篇" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;">' +
+      '<label for="rText" style="display:block;font-weight:700;color:var(--brand);margin:.8rem 0 .3rem;">问题描述</label>' +
+      '<textarea id="rText" rows="3" placeholder="请尽量写明你认为正确的数字或说法" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;font-size:.92rem;"></textarea>' +
+      '<div style="margin-top:1rem;display:flex;gap:.6rem;justify-content:flex-end;">' +
+      '<button class="btn btn-ghost" id="rCancel" type="button" style="color:var(--brand);border-color:var(--line);">关闭</button>' +
+      '<button class="btn btn-primary" id="rSend" type="button">提交反馈</button></div>';
+  }
+
+  function bindSubmitModal() {
+    var cancel = document.getElementById('subCancel');
+    var send = document.getElementById('subSend');
+    if (cancel) cancel.addEventListener('click', closeModal);
+    if (send) send.addEventListener('click', function () {
+      var t = document.getElementById('subTitle').value.trim();
+      if (!t) { showToast('请填写观察标题'); return; }
+      closeModal();
+      showToast('观察已提交，感谢你帮助美人xb 变得更好');
+    });
+  }
+  function bindReportModal() {
+    var cancel = document.getElementById('rCancel');
+    var send = document.getElementById('rSend');
+    if (cancel) cancel.addEventListener('click', closeModal);
+    if (send) send.addEventListener('click', function () {
+      var t = document.getElementById('rTitle').value.trim();
+      if (!t) { showToast('请填写涉及的日志'); return; }
+      closeModal();
+      showToast('反馈已收到，我们会尽快核对');
+    });
+  }
+
+  document.getElementById('openSubmit').addEventListener('click', function () {
+    openModal('投稿：写下你观察到的美人xb', submitHtml()); bindSubmitModal();
+  });
+  document.getElementById('footerSubmit').addEventListener('click', function (e) {
+    e.preventDefault(); openModal('投稿：写下你观察到的美人xb', submitHtml()); bindSubmitModal();
+  });
+  document.getElementById('openReport').addEventListener('click', function () {
+    openModal('内容问题反馈', reportHtml()); bindReportModal();
+  });
+  document.getElementById('footerReport').addEventListener('click', function (e) {
+    e.preventDefault(); openModal('内容问题反馈', reportHtml()); bindReportModal();
+  });
+
+  /* 9. 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    toTop.classList.toggle('show', window.scrollY > 520);
+  }, { passive: true });
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
